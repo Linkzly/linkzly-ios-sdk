@@ -653,6 +653,27 @@ if #available(iOS 16.1, *) {
 }
 ```
 
+Conversion values can also come from a conversion value schema you save for the app on the console's **SKAN** page. The SDK reads it about once a day and sets the values itself, so your code needs no call. Use your own `updateConversionValue` calls or a schema for an app, not both: two writers make the value hard to predict. See [SKAdNetwork and ATT](https://docs.linkzly.com/docs/sdk-ios#skadnetwork-and-att).
+
+#### Receiving Apple's Postbacks in Linkzly
+
+Apple sends the developer of an advertised app a copy of each winning postback. Linkzly receives and reports them once the app tells Apple where to send the copy. No SDK call is involved:
+
+1. In the Linkzly console, open **MMP & Attribution**, then **SKAN**, choose the app and save its App Store ID. Linkzly finds the app a postback belongs to by this ID.
+2. Add the address the SKAN page shows to your app's `Info.plist`, as the string value of both keys:
+
+   ```xml
+   <key>NSAdvertisingAttributionReportEndpoint</key>
+   <string>https://example.com</string>
+   <key>AttributionCopyEndpoint</key>
+   <string>https://example.com</string>
+   ```
+
+   Use the address from the SKAN page, not the example, and add no path to it: Apple posts to a fixed path on that domain. `NSAdvertisingAttributionReportEndpoint` is for SKAdNetwork and `AttributionCopyEndpoint` is for AdAttributionKit (iOS 17.4 and later). The page shows the address once Linkzly has one for you.
+3. Release the app. A build without the two keys sends Linkzly nothing, and Apple sends each postback a day or more after its conversion window closes.
+
+Do not add `SKAdNetworkItems` for this. That key is for apps that show other companies' ads; an advertised app does not need it to receive postbacks. The full steps are in [Integrations setup](https://docs.linkzly.com/docs/sdk-integrations-setup#skadnetwork-and-app-tracking-transparency).
+
 ### Affiliate Attribution Tracking
 
 Track affiliate clicks from deep links and retrieve attribution data for server-to-server (S2S) postback integration at checkout.
