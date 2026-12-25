@@ -62,7 +62,7 @@ Your SDK key (`slk_` prefix) authenticates your app with Linkzly's servers. You 
 
 ## Installation
 
-**SDK version:** 1.0.9
+**SDK version:** 1.0.10
 
 ### Swift Package Manager
 
@@ -77,7 +77,7 @@ Or add it to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Linkzly/linkzly-ios-sdk.git", from: "1.0.9")
+    .package(url: "https://github.com/Linkzly/linkzly-ios-sdk.git", from: "1.0.10")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [.product(name: "Linkzly", package: "linkzly-ios-sdk")])
@@ -89,7 +89,7 @@ targets: [
 `LinkzlySDK` is not published to CocoaPods Trunk, so the pod needs its Git source and tag:
 
 ```ruby
-pod 'LinkzlySDK', :git => 'https://github.com/Linkzly/linkzly-ios-sdk.git', :tag => '1.0.9'
+pod 'LinkzlySDK', :git => 'https://github.com/Linkzly/linkzly-ios-sdk.git', :tag => '1.0.10'
 ```
 
 Then import the module. The module is named `Linkzly`; the class you call is `LinkzlySDK`.
@@ -566,6 +566,25 @@ LinkzlySDK.requestTrackingPermission { result in
     // status is nil when error is set
 }];
 ```
+
+**Wait for the answer before the install is sent (1.0.10 and later):**
+
+The install event is created and sent when `configure` runs on the first launch, normally before the person has answered the prompt. It then has no IDFA, and the SDK does not send it again once they allow tracking. `waitForTrackingPermission(timeoutSeconds:)` holds the install of a first launch until the person answers, or until the number of seconds you give has passed. It is off unless you call it. Call it before `configure`, then ask for permission once the app is active:
+
+```swift
+LinkzlySDK.waitForTrackingPermission(timeoutSeconds: 60)
+LinkzlySDK.configure(
+    sdkKey: "slk_your_key_from_console",
+    environment: .production
+)
+```
+
+- **You still show the prompt.** The call does not show it. Use `requestTrackingPermission` while the app is active.
+- **What is held.** Only the install event the SDK sends itself on a first launch, and only while the prompt is not answered. Opens, purchases and custom events are sent as usual.
+- **When it is sent.** Once, as soon as the person answers, or the app becomes active with the prompt answered, or the time runs out. It carries the IDFA if the person allowed tracking, and its time is still that of the first launch.
+- **The deferred deep link waits too.** It arrives with the server's answer to the install. If your app opens a screen from it on the first launch, use a short wait, or none.
+- **If analytics consent is denied during the wait** with `setConsent`, the install is deleted from the device and not sent.
+- **How long.** Up to 300 seconds; a higher number counts as 300, and 0 means no wait. After `configure` the call changes nothing.
 
 **Get Current IDFA/ATT Status:**
 

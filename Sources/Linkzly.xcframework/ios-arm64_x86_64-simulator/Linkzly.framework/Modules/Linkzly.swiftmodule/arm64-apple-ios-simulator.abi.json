@@ -7676,6 +7676,37 @@
           },
           {
             "kind": "Function",
+            "name": "waitForTrackingPermission",
+            "printedName": "waitForTrackingPermission(timeoutSeconds:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Linkzly@objc(cs)LinkzlySDK(cm)waitForTrackingPermissionWithTimeoutSeconds:",
+            "mangledName": "$s7Linkzly0A3SDKC25waitForTrackingPermission14timeoutSecondsySd_tFZ",
+            "moduleName": "Linkzly",
+            "static": true,
+            "objc_name": "waitForTrackingPermissionWithTimeoutSeconds:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "configure",
             "printedName": "configure(sdkKey:environment:)",
             "children": [
@@ -7707,8 +7738,7 @@
             "declAttributes": [
               "Final",
               "AccessControl",
-              "ObjC",
-              "RawDocComment"
+              "ObjC"
             ],
             "funcSelfKind": "NonMutating"
           },
@@ -11708,7 +11738,14 @@
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/AttributionService.swift",
       "kind": "BooleanLiteral",
-      "offset": 511,
+      "offset": 810,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/AttributionService.swift",
+      "kind": "BooleanLiteral",
+      "offset": 847,
       "length": 5,
       "value": "false"
     },
@@ -12058,44 +12095,58 @@
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "IntegerLiteral",
-      "offset": 490,
+      "offset": 764,
+      "length": 3,
+      "value": "300"
+    },
+    {
+      "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
+      "kind": "IntegerLiteral",
+      "offset": 797,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "IntegerLiteral",
-      "offset": 530,
+      "offset": 837,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "IntegerLiteral",
-      "offset": 534,
+      "offset": 841,
       "length": 2,
       "value": "24"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "IntegerLiteral",
-      "offset": 539,
+      "offset": 846,
       "length": 4,
       "value": "3600"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "IntegerLiteral",
-      "offset": 601,
+      "offset": 908,
       "length": 2,
       "value": "60"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Services\/PendingInstall.swift",
       "kind": "StringLiteral",
-      "offset": 1499,
+      "offset": 4753,
       "length": 25,
       "value": "\"linkzly_install_pending\""
+    },
+    {
+      "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Utils\/DeviceInfo.swift",
+      "kind": "StringLiteral",
+      "offset": 6128,
+      "length": 15,
+      "value": "\"notDetermined\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/Utils\/KeychainHelper.swift",
@@ -12136,55 +12187,62 @@
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "StringLiteral",
       "offset": 2453,
-      "length": 7,
-      "value": "\"1.0.9\""
+      "length": 8,
+      "value": "\"1.0.10\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "StringLiteral",
-      "offset": 2773,
+      "offset": 2774,
       "length": 20,
       "value": "\"LinkzlySDK\/1.1 iOS\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5313,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "Dictionary",
-      "offset": 14075,
+      "offset": 16424,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "Dictionary",
-      "offset": 15490,
+      "offset": 17839,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "StringLiteral",
-      "offset": 40182,
+      "offset": 43026,
       "length": 30,
       "value": "\"LinkzlyUniversalLinkReceived\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "StringLiteral",
-      "offset": 40277,
+      "offset": 43121,
       "length": 29,
       "value": "\"LinkzlyDeepLinkDataReceived\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "StringLiteral",
-      "offset": 40371,
+      "offset": 43215,
       "length": 29,
       "value": "\"LinkzlyServerConfigReceived\""
     },
     {
       "filePath": "\/Users\/maren\/Documents\/linkzly-projects\/linkzly-sdk-distribution\/ios-distribution\/linkzly-ios-framework\/LinkzlySDK\/LinkzlySDK.swift",
       "kind": "Dictionary",
-      "offset": 41722,
+      "offset": 44566,
       "length": 3,
       "value": "[]"
     }

@@ -225,6 +225,7 @@ public typealias UniversalLinkHandler = (_ url: Foundation::URL, _ attributionDa
   @objc public static var shared: Linkzly::LinkzlySDK? {
     @objc get
   }
+  @objc public static func waitForTrackingPermission(timeoutSeconds: Foundation::TimeInterval)
   @objc public static func configure(sdkKey: Swift::String, environment: Linkzly::Environment = .production)
   @objc public static func onDeepLink(_ handler: @escaping Linkzly::DeepLinkHandler)
   @objc public static func onUniversalLink(_ handler: @escaping Linkzly::UniversalLinkHandler)
