@@ -3,7 +3,7 @@
 
 This repository is the published Linkzly SDK for iOS. If you are an AI coding agent adding it to someone's app, read this before you write code.
 
-**SDK version:** 1.0.9
+**SDK version:** 1.0.10
 
 ## Install
 
@@ -11,7 +11,7 @@ Use this exactly as it is written. The README's Installation section has the ful
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Linkzly/linkzly-ios-sdk.git", from: "1.0.9")
+    .package(url: "https://github.com/Linkzly/linkzly-ios-sdk.git", from: "1.0.10")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [.product(name: "Linkzly", package: "linkzly-ios-sdk")])
